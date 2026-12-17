@@ -12,12 +12,22 @@ export default {
   MSCC_URL: "https://www.ms-cc.org",   // update to your site
   LOC_URL: "",                         // Letter of Collaboration request form (optional)
   FEATURED_HEADING: "Four Up Front",
+// Category names must match the spreadsheet EXACTLY (spelling, commas, "&" vs "and").
   CATEGORY_ORDER: [
+  "Conferences, Student, Professional, and Institutional Development",
     "Student, Professional & Institutional Development",
     "Virtual Meetings, Webinars & Recordings",
-    "Announcements & Opportunities with Deadlines",
-    "Ongoing / Reminders"
+    "CI Resources and Training",
+    "Domain-Specific, CI-Related Research Funding"
   ],
+// Short names for the filter buttons next to the search bar.
+  CHIP_LABELS: {
+    "Conferences, Student, Professional, and Institutional Development": "Conferences",
+    "Student, Professional & Institutional Development": "Development",
+    "Virtual Meetings, Webinars & Recordings": "Webinars & Meetings",
+    "CI Resources and Training": "Resources & Training",
+    "Domain-Specific, CI-Related Research Funding": "Research Funding"
+  },
   ACCENT: "",                          // optional hex, e.g. "#1f5fa8"
   SHOW_PAST: false,                    // true = also show items past their Hide After date
 
