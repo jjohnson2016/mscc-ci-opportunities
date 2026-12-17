@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-CC widget demo – three different host styles</title>
+<style>
+ body{margin:0}
+ .host{padding:2rem 1.5rem}
+ .a{font-family:Georgia,serif;background:#fffdf7;color:#3b2a1a}.a a{color:#8a2be2}.a h2,.a h3{font-family:Georgia,serif;color:#7a1f1f}
+ .b{font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0}.b a{color:#38bdf8}
+ .c{font-family:"Trebuchet MS",sans-serif;background:#fff;color:#14532d}.c a{color:#15803d}.c h2,.c h3{color:#166534}
+ .label{font:12px monospace;background:#eee;color:#333;padding:4px 8px}
+</style></head><body>
+<div class="label">Host site A (serif, warm) – default polished theme, unaffected by host CSS</div>
+<div class="host a"><div id="mscc-opportunities"></div></div>
+<div class="label">Host site B (dark) – theme: inherit, featured only, no search</div>
+<div class="host b"><div id="mscc-highlights"></div></div>
+<div class="label">Host site C (green) – theme: inherit, webinars only</div>
+<div class="host c"><div id="mscc-webinars"></div></div>
+<script type="module">
+  import { msccOpportunities } from "./mscc-opportunities.js";
+  msccOpportunities({ target: document.getElementById("mscc-opportunities") });
+  msccOpportunities({ target: document.getElementById("mscc-highlights"), theme: "inherit", featured: "only", search: false, heading: "This month's highlights" });
+  msccOpportunities({ target: document.getElementById("mscc-webinars"), theme: "inherit", category: "webinars", heading: "Upcoming webinars" });
+</script>
+</body></html>

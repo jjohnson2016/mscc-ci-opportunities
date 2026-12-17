@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MS-CC Cyberinfrastructure Opportunities</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --accent:#1f5fa8; --accent-soft:#e8f0fa; --bg:#ffffff; --surface:#f6f8fb; --card:#ffffff;
+  --text:#18212f; --muted:#5b6678; --border:#dde3ec; --shadow:0 1px 2px rgba(16,24,40,.06);
+  --feat-bg:linear-gradient(135deg,#1f3a5f,#2a5b9a); --feat-text:#fff; --focus:#f2a900;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --accent:#7db4ee; --accent-soft:#1d2c42; --bg:#10151d; --surface:#161d28; --card:#1a2230;
+    --text:#e8edf5; --muted:#9aa6b8; --border:#2a3547; --shadow:none;
+    --feat-bg:linear-gradient(135deg,#1b2d4a,#24456f);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.5;font-size:15px}
+.wrap{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:20px;max-width:1000px;margin:0 auto}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:1.45rem;margin:0;line-height:1.2}
+.sub{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.updated{font-size:.8rem;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.search{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#0b1320}}
+h2{font-size:1.05rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:8px}
+h2 .count{font-size:.75rem;font-weight:500;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.fcard{background:var(--feat-bg);color:var(--feat-text);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fcard .tag{background:rgba(255,255,255,.18);color:#fff}
+.fcard h3{margin:2px 0 0;font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+.fcard .when{font-size:.85rem;opacity:.9}
+.fcard p{margin:0;font-size:.85rem;opacity:.92;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fcard a.btn{margin-top:auto;align-self:flex-start;background:#fff;color:#1f3a5f;text-decoration:none;font-weight:600;font-size:.82rem;padding:6px 12px;border-radius:6px}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);min-width:0}
+.item h3{margin:4px 0 2px;font-size:.98rem;line-height:1.3;overflow-wrap:anywhere}
+.when{font-size:.85rem;color:var(--muted);font-weight:600}
+.item p{margin:6px 0 0;font-size:.9rem}
+.item .btn{display:inline-block;margin-top:8px;font-weight:600;font-size:.85rem;text-decoration:none;color:var(--accent)}
+.item .btn:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;width:max-content}
+.empty,.status{text-align:center;color:var(--muted);padding:26px 10px}
+.notice{background:#fff7e0;border:1px solid #f2d37a;color:#5a4300;border-radius:8px;padding:8px 12px;font-size:.82rem;margin:10px 0}
+footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.sr{position:absolute;left:-9999px}
+@media (max-width:520px){.wrap{padding:14px;border-radius:0;border-left:0;border-right:0}}
+@media print{.tools{display:none}.wrap{border:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app" aria-live="polite">
+  <header class="top">
+    <div>
+      <h1 id="ttl"></h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <div class="updated" id="upd"></div>
+  </header>
+  <div id="notice"></div>
+  <div class="tools">
+    <label class="sr" for="q">Search opportunities</label>
+    <input class="search" id="q" type="search" placeholder="Search opportunities…">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+  </div>
+  <div id="out"><div class="status">Loading opportunities…</div></div>
+  <footer id="foot"></footer>
+</div>
+
+<script type="module">
+import CONFIG from "./config.js";
+
+var SAMPLE = [
+ {
+  "show": true,
+  "featured": true,
+  "category": "Student, Professional & Institutional Development",
+  "tag": "Call for Proposals",
+  "title": "2027 Higher Education Cloud Forum",
+  "when": "May 25–27, 2027",
+  "desc": "The Call for Proposals is now open. The Cloud Forum brings higher-ed IT professionals together to discuss challenges, potential, and best practices for using hyper-scale computing tools in enterprise computing, academic research, teaching, and learning. Presentation proposals are welcome from across the research and education community.",
+  "url": "",
+  "linkText": "Submit a proposal",
+  "hideAfter": "2027-05-27"
+ },
+ {
+  "show": true,
+  "featured": true,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Training",
+  "title": "AWS Solutions Architect Associate Certification Training",
+  "when": "Jan 11 – Apr 2, 2027",
+  "desc": "Build foundational AWS knowledge and reinforce it through hands-on labs and exercises, whether you are preparing for your Solutions Architect Associate certification or just want to take your AWS skills to the next level.",
+  "url": "",
+  "linkText": "Learn more & register",
+  "hideAfter": "2027-04-02"
+ },
+ {
+  "show": true,
+  "featured": true,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Community Meeting",
+  "title": "Internet2 2026 Annual Meeting of the Members",
+  "when": "Mon, Dec 7, 2026 · 3–4 pm ET",
+  "desc": "A recap of Internet2's 2026 activities and a preview of the 2027 Strategic Plan, with remarks from President & CEO Tripti Sinha, CFO & Treasurer Jeffrey Evans, and other executive leaders. Virtual and open to the community; registration required.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-07"
+ },
+ {
+  "show": true,
+  "featured": true,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "The Current State of IAM for Research Collaboration",
+  "when": "Dec 1, 2026 · 1 pm ET",
+  "desc": "Get a read on the current state of IAM in research. Learn about Internet2's new OpenID Connect service, COmanage Registry, and how the two efforts work together for research and education institutions.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-01"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Student, Professional & Institutional Development",
+  "tag": "Call for Proposals",
+  "title": "OR2027 – International Conference on Open Repositories",
+  "when": "Salvador, Brazil · Submissions close Jan 17, 2027",
+  "desc": "Theme: Who Owns Knowledge: Issues of Sovereignty, Ownership, and Social Impact for Repositories. Proposals aligned to the theme are especially welcome; other administrative, organisational, or technical topics related to open repositories will also be considered.",
+  "url": "",
+  "linkText": "Submit a proposal",
+  "hideAfter": "2027-01-17"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Student, Professional & Institutional Development",
+  "tag": "Conference",
+  "title": "SecurED 2027",
+  "when": "Apr 7–9, 2027 · Atlanta, GA",
+  "desc": "Join 500+ higher-ed decision-makers, fraud prevention specialists, financial aid leaders, CIOs, cybersecurity professionals, and enrollment innovators for a conference on protecting student application integrity, identity verification and fraud detection, and secure, compliant enrollment strategies.",
+  "url": "",
+  "linkText": "Learn more",
+  "hideAfter": "2027-04-09"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Student, Professional & Institutional Development",
+  "tag": "Conference",
+  "title": "HBCU DSC Annual Celebration 2027",
+  "when": "Apr 9–10, 2027 · Austell, GA",
+  "desc": "A professional learning community and network around data science education and research at HBCUs. Faculty and students are invited to share research and engagement projects; the event also promotes funding, partnership, and collaboration opportunities.",
+  "url": "",
+  "linkText": "Learn more",
+  "hideAfter": "2027-04-10"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Student, Professional & Institutional Development",
+  "tag": "Resources",
+  "title": "Designing Libraries for the 21st Century – Conference Materials",
+  "when": "Held October 2026 · University of Pittsburgh",
+  "desc": "Materials from the conference are now available on the conference website, covering presentations on a wide range of topics.",
+  "url": "",
+  "linkText": "View materials",
+  "hideAfter": ""
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "NSF I-Corps™ Teams Webinar",
+  "when": "Thu, Dec 3, 2026 · 1–2 pm ET",
+  "desc": "Learn more about the NSF Innovation Corps Teams program in a brief presentation followed by time for questions.",
+  "url": "",
+  "linkText": "Learn more",
+  "hideAfter": "2026-12-03"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Training",
+  "title": "Powering Data-Intensive AI Workflows with Anvil Object Storage",
+  "when": "Fri, Dec 4, 2026 · 2–3 pm ET",
+  "desc": "Hands-on training on Anvil Object Storage, a scalable storage solution built for the demands of modern high-performance computing, for researchers working with massive datasets or training AI models on the Anvil cluster.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-04"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "AI in Action: Real-World Applications Across Higher Education",
+  "when": "Thu, Dec 10, 2026 · 2–3 pm ET (Zoom)",
+  "desc": "A panel of three University of Colorado Boulder professionals — an administrative staff member, a faculty leader, and a PhD candidate — on how AI is changing the way we work, teach, and conduct research.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-10"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "From Quantum Discovery to Quantum Infrastructure",
+  "when": "Fri, Dec 11, 2026 · 12–1 pm ET",
+  "desc": "Quantum technologies are approaching an inflection point. The next phase will require the infrastructure needed to connect, scale, and operate quantum systems in practical environments.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-11"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "Discover Communities to Continue Your Secure Research Journey",
+  "when": "Tue, Dec 15, 2026 · 1 pm ET",
+  "desc": "The closing session of the Secure Research Environments series helps attendees find resources, communities of practice, and opportunities to connect with peers.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-15"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "Using AI to Enable Citability and Impact Analysis via PIDs (Blueprint Series)",
+  "when": "Fri, Dec 18, 2026 · 11 am–12 pm PT",
+  "desc": "Key concepts in bibliometrics, and how AI tools can help look up and validate PIDs (ORCID, ROR) based on existing metadata.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2026-12-18"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Webinar",
+  "title": "End-to-End: Secure Paths from Internet2 to the Cloud",
+  "when": "Jan 19, 2027 · 12 pm ET",
+  "desc": "A technical webinar charting the path from the research and education backbone to commercial cloud providers, covering connectivity options, traffic inspection, and more.",
+  "url": "",
+  "linkText": "Register",
+  "hideAfter": "2027-01-19"
+ },
+ {
+  "show": true,
+  "featured": false,
+  "category": "Virtual Meetings, Webinars & Recordings",
+  "tag": "Report",
+  "title": "NSF Cyberinfrastructure in an Age of Change and Challenge",
+  "when": "National Academies report",
+  "desc": "A National Academies of Sciences, Engineering, and Medicine report, commissioned by NSF, examining future directions for NSF's advanced cyberinfrastructure, including computing, data, networking systems, and software.",
+  "url": "",
+  "linkText": "Read the report",
+  "hideAfter": ""
+ }
+];
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  if (CONFIG.ACCENT) document.documentElement.style.setProperty("--accent", CONFIG.ACCENT);
+  $("ttl").textContent = CONFIG.TITLE;
+  $("sub").textContent = CONFIG.SUBTITLE;
+
+  var P = new URLSearchParams(location.search);
+  var OPT = {category:(P.get("category")||"").toLowerCase(), featured:(P.get("featured")||"").toLowerCase(),
+             limit:parseInt(P.get("limit"),10)||0, search:(P.get("search")||"").toLowerCase()!=="false", heading:P.get("heading")};
+  if(OPT.heading!==null && OPT.heading!==""){ $("ttl").textContent = OPT.heading==="none" ? "" : OPT.heading; $("sub").textContent=""; }
+  if(!OPT.search){ var tl=document.querySelector(".tools"); if(tl) tl.style.display="none"; }
+  var state = {items:[], q:"", cat:"All"};
+
+  /* ---------- CSV parsing (handles quotes, commas, newlines) ---------- */
+  function parseCSV(t){
+    var rows=[], row=[], f="", q=false, i=0, c;
+    t = t.replace(/^\uFEFF/,"");
+    for(;i<t.length;i++){
+      c=t[i];
+      if(q){
+        if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false; }
+        else f+=c;
+      } else if(c==='"') q=true;
+      else if(c===","){row.push(f);f="";}
+      else if(c==="\n"||c==="\r"){ if(c==="\r"&&t[i+1]==="\n")i++; row.push(f);f=""; rows.push(row); row=[]; }
+      else f+=c;
+    }
+    if(f!==""||row.length){row.push(f);rows.push(row);}
+    return rows;
+  }
+  function norm(s){return (s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+  function findCol(hdr, keys){
+    for(var k=0;k<keys.length;k++) for(var i=0;i<hdr.length;i++) if(hdr[i].indexOf(keys[k])>-1) return i;
+    return -1;
+  }
+  function toISO(s){
+    s=(s||"").trim(); if(!s) return "";
+    var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if(m) return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
+    m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if(m){var y=m[3].length==2?"20"+m[3]:m[3]; return y+"-"+("0"+m[1]).slice(-2)+"-"+("0"+m[2]).slice(-2);}
+    var d=new Date(s); if(!isNaN(d)) return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    return "";
+  }
+  function yes(v){return /^(y|yes|true|1|x)$/i.test((v||"").trim());}
+  function fromCSV(text){
+    var rows=parseCSV(text).filter(function(r){return r.join("").trim()!=="";});
+    if(rows.length<2) return [];
+    var h=rows[0].map(norm);
+    var ix={
+      show:findCol(h,["show"]), feat:findCol(h,["featured"]), cat:findCol(h,["category"]), tag:findCol(h,["tag"]),
+      title:findCol(h,["title"]), when:findCol(h,["date deadline","displayed","date"]), desc:findCol(h,["description"]),
+      url:findCol(h,["link url","url"]), lt:findCol(h,["link text"]), hide:findCol(h,["hide after","expire"])
+    };
+    return rows.slice(1).map(function(r){
+      function g(k){return ix[k]>-1?(r[ix[k]]||"").trim():"";}
+      return {show:ix.show>-1?yes(g("show")):true, featured:yes(g("feat")), category:g("cat"), tag:g("tag"), title:g("title"),
+              when:g("when"), desc:g("desc"), url:g("url"), linkText:g("lt"), hideAfter:toISO(g("hide"))};
+    });
+  }
+
+  /* ---------- helpers ---------- */
+  function todayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+  function el(tag, cls, text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+  function safeUrl(u){return /^https?:\/\//i.test(u||"")?u:"";}
+  function link(item, cls){
+    var u=safeUrl(item.url); if(!u) return null;
+    var a=el("a",cls,(item.linkText||"Learn more")+" →");
+    a.href=u; a.target="_blank"; a.rel="noopener noreferrer";
+    a.setAttribute("aria-label",(item.linkText||"Learn more")+": "+item.title+" (opens in a new tab)");
+    return a;
+  }
+  function visible(items){
+    var t=todayISO();
+    return items.filter(function(i){
+      if(!i.show||!i.title) return false;
+      if(!CONFIG.SHOW_PAST && i.hideAfter && i.hideAfter<t) return false;
+      return true;
+    }).sort(function(a,b){
+      var x=a.hideAfter||"9999", y=b.hideAfter||"9999"; return x<y?-1:x>y?1:0;
+    });
+  }
+  function matches(i){
+    if(state.cat!=="All" && i.category!==state.cat) return false;
+    if(!state.q) return true;
+    return (i.title+" "+i.desc+" "+i.tag+" "+i.when+" "+i.category).toLowerCase().indexOf(state.q)>-1;
+  }
+
+  /* ---------- rendering ---------- */
+  function render(){
+    var all=visible(state.items), out=$("out"); out.textContent="";
+    if(OPT.category) all=all.filter(function(i){return i.category.toLowerCase().indexOf(OPT.category)>-1;});
+    if(OPT.featured==="only") all=all.filter(function(i){return i.featured;});
+    if(OPT.featured==="hide") all=all.filter(function(i){return !i.featured;});
+    if(OPT.limit) all=all.slice(0,OPT.limit);
+    var cats=CONFIG.CATEGORY_ORDER.slice();
+    all.forEach(function(i){ if(i.category && cats.indexOf(i.category)<0) cats.push(i.category); });
+
+    // chips
+    var chips=$("chips"); chips.textContent="";
+    ["All"].concat(cats.filter(function(c){return all.some(function(i){return i.category===c;});})).forEach(function(c){
+      var b=el("button","chip",c==="All"?"All":shortCat(c)); b.type="button";
+      b.setAttribute("aria-pressed",state.cat===c?"true":"false");
+      b.onclick=function(){state.cat=c;render();};
+      chips.appendChild(b);
+    });
+
+    var shown=all.filter(matches), any=false;
+    var feat=shown.filter(function(i){return i.featured;}).slice(0,4);
+    if(feat.length && state.cat==="All"){
+      any=true;
+      out.appendChild(el("h2",null,CONFIG.FEATURED_HEADING));
+      var g=el("div","feat");
+      feat.forEach(function(i){
+        var c=el("article","fcard");
+        if(i.tag) c.appendChild(el("span","tag",i.tag));
+        c.appendChild(el("h3",null,i.title));
+        if(i.when) c.appendChild(el("div","when",i.when));
+        if(i.desc) c.appendChild(el("p",null,i.desc));
+        var a=link(i,"btn"); if(a) c.appendChild(a);
+        g.appendChild(c);
+      });
+      out.appendChild(g);
+    }
+    var rest=(state.cat==="All")?shown.filter(function(i){return feat.indexOf(i)<0;}):shown;
+    cats.forEach(function(cat){
+      var list=rest.filter(function(i){return i.category===cat;});
+      if(!list.length) return;
+      any=true;
+      var h=el("h2",null,cat); h.appendChild(el("span","count","("+list.length+")")); out.appendChild(h);
+      var ul=el("div","list");
+      list.forEach(function(i){
+        var c=el("article","item");
+        if(i.tag) c.appendChild(el("span","tag",i.tag));
+        c.appendChild(el("h3",null,i.title));
+        if(i.when) c.appendChild(el("div","when",i.when));
+        if(i.desc) c.appendChild(el("p",null,i.desc));
+        var a=link(i,"btn"); if(a) c.appendChild(a);
+        ul.appendChild(c);
+      });
+      out.appendChild(ul);
+    });
+    // uncategorized
+    var un=rest.filter(function(i){return !i.category;});
+    if(un.length){ any=true; out.appendChild(el("h2",null,"More")); var u2=el("div","list");
+      un.forEach(function(i){var c=el("article","item"); c.appendChild(el("h3",null,i.title)); if(i.when)c.appendChild(el("div","when",i.when)); if(i.desc)c.appendChild(el("p",null,i.desc)); var a=link(i,"btn"); if(a)c.appendChild(a); u2.appendChild(c);}); out.appendChild(u2);}
+    if(!any) out.appendChild(el("div","empty", all.length? "No opportunities match your search." : "No upcoming opportunities right now — please check back soon."));
+    sendHeight();
+  }
+  function shortCat(c){
+    return c.replace("Student, Professional & Institutional Development","Development")
+            .replace("Virtual Meetings, Webinars & Recordings","Webinars & Meetings")
+            .replace("Announcements & Opportunities with Deadlines","Deadlines")
+            .replace("Ongoing / Reminders","Ongoing");
+  }
+
+  function footer(){
+    var f=$("foot"); f.textContent="";
+    var l=el("span"); l.appendChild(document.createTextNode("Curated by "));
+    var a=el("a",null,"MS-CC"); a.href=CONFIG.MSCC_URL; a.target="_blank"; a.rel="noopener noreferrer"; l.appendChild(a);
+    l.appendChild(document.createTextNode(" · updated monthly")); f.appendChild(l);
+    if(safeUrl(CONFIG.LOC_URL)){
+      var r=el("span"); r.appendChild(document.createTextNode("Need a Letter of Collaboration for a CI grant? "));
+      var b=el("a",null,"Request one (allow 6+ weeks)"); b.href=CONFIG.LOC_URL; b.target="_blank"; b.rel="noopener noreferrer"; r.appendChild(b); f.appendChild(r);
+    }
+  }
+
+  /* ---------- iframe auto-height ---------- */
+  function sendHeight(){
+    try{
+      var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
+      if(window.parent!==window) window.parent.postMessage({type:"mscc-ci-resize",height:h},"*");
+    }catch(e){}
+  }
+  window.addEventListener("resize",sendHeight);
+  if(window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+
+  /* ---------- load ---------- */
+  var KEY="mscc-ci-cache-v1";
+  function done(items,note){
+    state.items=items;
+    if(note){var n=el("div","notice",note); $("notice").textContent=""; $("notice").appendChild(n);}
+    footer(); render();
+  }
+  $("q").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render();});
+
+  if(!CONFIG.SHEET_CSV_URL){
+    done(SAMPLE,"Preview mode: showing sample data. Set SHEET_CSV_URL in the configuration block to connect your spreadsheet.");
+    return;
+  }
+  fetch(CONFIG.SHEET_CSV_URL,{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(t){
+      var items=fromCSV(t);
+      try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}
+      done(items);
+    })
+    .catch(function(){
+      var cached=null; try{cached=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+      if(cached && cached.length) done(cached);
+      else { footer(); $("out").textContent=""; $("out").appendChild(el("div","empty","We couldn't load the latest opportunities. Please try again shortly.")); sendHeight(); }
+    });
+})();
+</script>
+</body>
+</html>
