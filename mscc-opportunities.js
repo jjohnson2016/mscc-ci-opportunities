@@ -298,10 +298,7 @@ import CONFIG from "./config.js";
     }).sort(function (a, b) { var x = a.hideAfter || "9999", y = b.hideAfter || "9999"; return x < y ? -1 : x > y ? 1 : 0; });
   }
   function shortCat(c) {
-    return c.replace("Student, Professional & Institutional Development", "Development")
-      .replace("Virtual Meetings, Webinars & Recordings", "Webinars & Meetings")
-      .replace("Announcements & Opportunities with Deadlines", "Deadlines")
-      .replace("Ongoing / Reminders", "Ongoing");
+    return (CONFIG.CHIP_LABELS && CONFIG.CHIP_LABELS[c]) || c;
   }
 
   var cache = {}; // one fetch per URL per page, shared by all instances
