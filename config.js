@@ -5,7 +5,7 @@
 export default {
   // Paste the "Publish to web" CSV link of the 'Opportunities' tab here.
   // Leave blank to show the built-in sample data.
-  SHEET_CSV_URL: "",
+  SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTkH7KOq42LBmne5l1OkB--VOgwLg00zOWJ5HbfdGEhJPk8jtNwYWLLGWJ1bJOy1w/pub?gid=320868228&single=true&output=csv",
 
   TITLE: "Cyberinfrastructure Opportunities",
   SUBTITLE: "Events, training, funding, and resources curated monthly by MS-CC for the research and education community.",
