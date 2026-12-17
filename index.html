@@ -424,11 +424,8 @@ var SAMPLE = [
     if(!any) out.appendChild(el("div","empty", all.length? "No opportunities match your search." : "No upcoming opportunities right now — please check back soon."));
     sendHeight();
   }
-  function shortCat(c){
-    return c.replace("Student, Professional & Institutional Development","Development")
-            .replace("Virtual Meetings, Webinars & Recordings","Webinars & Meetings")
-            .replace("Announcements & Opportunities with Deadlines","Deadlines")
-            .replace("Ongoing / Reminders","Ongoing");
+   function shortCat(c){
+    return (CONFIG.CHIP_LABELS && CONFIG.CHIP_LABELS[c]) || c;
   }
 
   function footer(){
